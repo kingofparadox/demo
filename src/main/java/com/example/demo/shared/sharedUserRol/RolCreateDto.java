@@ -1,0 +1,14 @@
+package com.example.demo.shared.sharedUserRol;
+
+import com.example.demo.model.RolModel;
+
+import jakarta.validation.constraints.NotBlank;
+
+public record RolCreateDto(
+    @NotBlank (message = "debe tener un nombre")
+    String nombre
+) {
+    public  static RolModel createRol (RolCreateDto dto){
+        return  new RolModel(null,dto.nombre);
+    }
+}
