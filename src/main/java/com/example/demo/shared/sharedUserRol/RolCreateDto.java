@@ -11,4 +11,10 @@ public record RolCreateDto(
     public  static RolModel createRol (RolCreateDto dto){
         return  new RolModel(null,dto.nombre);
     }
+    public  static RolModel update (Long id,RolCreateDto dto){
+        return  new RolModel(id,dto.nombre);
+    }
+    public  static RolCreateDto response (RolModel entity){
+        return  new RolCreateDto(entity.getNombre());
+    }
 }

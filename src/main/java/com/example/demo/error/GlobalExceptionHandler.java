@@ -1,7 +1,7 @@
 package com.example.demo.error;
 
-import java.util.LinkedHashMap;
 
+import com.example.demo.shared.sharedError.ErrorResponseDto;
 import org.springframework.dao.DataAccessException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
@@ -10,13 +10,15 @@ import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
-import java.util.Map;
-import com.example.demo.shared.sharedError.ErrorResponseDto;
 
-@RestControllerAdvice 
-public class GlobalEceptionHandler {
-    @ExceptionHandler (MethodArgumentNotValidException.class)
-    public  ResponseEntity<ErrorResponseDto> handleValidation (MethodArgumentNotValidException ex){
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+@RestControllerAdvice
+public class GlobalExceptionHandler {
+
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<ErrorResponseDto> handleValidation(MethodArgumentNotValidException ex) {
         Map<String, String> fieldErrors = new LinkedHashMap<>();
         for (FieldError error : ex.getBindingResult().getFieldErrors()) {
             fieldErrors.putIfAbsent(error.getField(), error.getDefaultMessage());
@@ -29,6 +31,16 @@ public class GlobalEceptionHandler {
                 fieldErrors
         );
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(body);
+    }
+
+    @ExceptionHandler(InvalidCredentialsException.class)
+    public ResponseEntity<ErrorResponseDto> handleInvalidCredentials(InvalidCredentialsException ex) {
+        ErrorResponseDto body = ErrorResponseDto.of(
+                HttpStatus.UNAUTHORIZED.value(),
+                "CREDENCIALES_INVALIDAS",
+                ex.getMessage()
+        );
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(body);
     }
 
     // 2. Recurso no encontrado (404)

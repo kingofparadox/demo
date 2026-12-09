@@ -43,6 +43,7 @@ public class BoletasDetallesModel {
     @Column(name = "precio_unitario", nullable = false)
     private Integer precioUnitario;
 
+    //Miki
     @Column(nullable = false)
     private Integer cantidad;
 

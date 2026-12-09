@@ -1,4 +1,5 @@
-package com.example.demo.shared.shareduserrol;
+package com.example.demo.shared.sharedUserRol;
+
 
 import com.example.demo.model.RolModel;
 import com.example.demo.model.UserModel;
@@ -9,7 +10,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
-public record UserCreateDto(
+public record UserRolCreateDto(
         @NotBlank(message = "El correo es obligatorio")
         @Email(message = "Formato de correo inválido")
         String correo,
