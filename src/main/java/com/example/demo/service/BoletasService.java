@@ -150,4 +150,13 @@ public class BoletasService {
         );
     }
 
+    //no ir al controler
+
+    @Transactional(readOnly = true)
+    public BoletasModel obtenerEntidadPorId(Long id){
+        BoletasModel boleta  = boletaRepo.findById(id).orElseThrow(() 
+            -> new EmptyResultDataAccessException("Boleta no encontrada: " , 1));
+        return  boleta;
+    }
+
 }

@@ -96,4 +96,14 @@ public class GlobalExceptionHandler {
         );
         return ResponseEntity.status(HttpStatus.CONFLICT).body(body);
     }
+
+    @ExceptionHandler(IllegalArgumentException.class)
+public ResponseEntity<ErrorResponseDto> handleIllegalArgument(IllegalArgumentException ex) {
+    ErrorResponseDto body = ErrorResponseDto.of(
+            HttpStatus.BAD_REQUEST.value(),
+            "ARGUMENTO_INVALIDO",
+            ex.getMessage()
+    );
+    return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(body);
+}
 }
