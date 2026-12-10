@@ -83,6 +83,15 @@ public class UsuariosService {
         UserModel actualizado = userRepo.save(usuario);
         return UserRolResponseDto.fromEntity(actualizado);
     }
+// no exponer al controller
+    @Transactional
+    public UserModel buscarCorreo(String correo){
+        UserModel user=  userRepo.findByCorreo(correo);
+        if (user!=null){
+            return  user;
+        }
+        throw new EmptyResultDataAccessException("correo "+correo+" no registrado", 1);
+    }
 
     @Transactional
     public void eliminarUsuario(UserRolResponseDto dto) {

@@ -1,6 +1,11 @@
 package com.example.demo.model;
 
+import java.util.ArrayList;
+import java.util.List;
+
+import jakarta.persistence.CollectionTable;
 import jakarta.persistence.Column;
+import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
@@ -35,5 +40,11 @@ public class ProductoModel {
     @ManyToOne (fetch = FetchType.EAGER)
     @JoinColumn (name = "categoria_id",nullable = false)
     private CategoriaModel categoria;
-
+    @ElementCollection(fetch = FetchType.EAGER)
+    @CollectionTable(
+            name = "producto_imagenes",
+            joinColumns = @JoinColumn(name = "producto_id")
+    )
+    @Column(name = "imagen_url", nullable = false)
+    private List<String> imagenes = new ArrayList<>();
 }

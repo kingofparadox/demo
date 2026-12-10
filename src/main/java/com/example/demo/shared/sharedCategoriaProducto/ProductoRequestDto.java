@@ -1,5 +1,8 @@
 package com.example.demo.shared.sharedCategoriaProducto;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import com.example.demo.model.CategoriaModel;
 import com.example.demo.model.ProductoModel;
 
@@ -18,7 +21,7 @@ public record ProductoRequestDto(
         String nombreProducto,
 
         @NotNull(message = "El precio es obligatorio")
-        @Positive (message = "El precio debe ser mayor a 0")
+        @Positive(message = "El precio debe ser mayor a 0")
         Integer precio,
 
         @NotNull(message = "El stock es obligatorio")
@@ -27,11 +30,13 @@ public record ProductoRequestDto(
 
         @Min(value = 0, message = "El descuento mínimo es 0")
         @Max(value = 100, message = "El descuento máximo es 100")
-        Integer descuento, 
+        Integer descuento,
 
-        @NotNull (message = "La categoría es obligatoria")
-        String categoria ) 
-{
+        @NotBlank(message = "La categoría es obligatoria")
+        String categoria,
+
+        List<String> imagenes
+) {
     public ProductoModel toEntity(CategoriaModel categoria) {
         ProductoModel producto = new ProductoModel();
         applyToEntity(producto, categoria);
@@ -44,6 +49,18 @@ public record ProductoRequestDto(
         producto.setPrecio(precio);
         producto.setStock(stock);
         producto.setDescuento(descuento != null ? descuento : 0);
-        producto.setCategoria(categoria);
+        if (categoria != null) {
+            producto.setCategoria(categoria);
+        }
+
+        List<String> imagenesLimpias = new ArrayList<>();
+        if (imagenes != null) {
+            for (String img : imagenes) {
+                if (img != null && !img.isBlank()) {
+                    imagenesLimpias.add(img.trim());
+                }
+            }
+        }
+        producto.setImagenes(imagenesLimpias);
     }
 }

@@ -116,4 +116,33 @@ public class ProductosService {
         productoRepo.delete(producto);
     }
 
+    @Transactional 
+    public ProductoResponseDto actualizarStock(Integer cantidad, String codigoBarras){
+        ProductoModel producto =productoRepo.findByCodigoBarras(codigoBarras);
+        if(producto == null){
+            throw new EmptyResultDataAccessException("Producto con codigo de barras  " + codigoBarras + " no encontrado", 1);
+        }
+        if (cantidad == null || cantidad <= 0) {
+        throw new IllegalArgumentException("La cantidad a descontar debe ser mayor que 0");
+        }
+        int stockActual = producto.getStock() != null ? producto.getStock() : 0;
+        if (stockActual < cantidad) {
+            throw new IllegalStateException(
+                    "Stock insuficiente para " + codigoBarras + ". Disponible: " + stockActual + ", solicitado: " + cantidad
+            );
+        }
+        int nuevoStock = stockActual - cantidad;
+        producto.setStock(nuevoStock);
+        return ProductoResponseDto.fromEntity(productoRepo.save( producto));
+    }
+
+    // no expeoner al controller
+    @Transactional
+    public  ProductoModel bucarporCodigobarras(String codigo){
+        ProductoModel produc= productoRepo.findByCodigoBarras(codigo);
+        if (produc == null){
+            throw new EmptyResultDataAccessException("codigo de barras inexistente en bd ", 1);
+        }
+        return produc;
+    }
 }
