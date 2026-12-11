@@ -57,21 +57,24 @@ public class GlobalExceptionHandler {
     // 3a. Violaciones de constraints en BD (unique, not null, FK, etc.)
     @ExceptionHandler(DataIntegrityViolationException.class)
     public ResponseEntity<ErrorResponseDto> handleDataIntegrity(DataIntegrityViolationException ex) {
+        ex.printStackTrace(); // <-- ver detalle en consola
+        String detalle = ex.getMostSpecificCause() != null ? ex.getMostSpecificCause().getMessage() : ex.getMessage();
         ErrorResponseDto body = ErrorResponseDto.of(
                 HttpStatus.CONFLICT.value(),
                 "ERROR_INTEGRIDAD_BD",
-                "Conflicto con los datos en base de datos (posible registro duplicado o referencia inválida)"
+                "Conflicto BD: " + detalle
         );
         return ResponseEntity.status(HttpStatus.CONFLICT).body(body);
     }
 
-    // 3b. Otros errores de acceso a BD (conexión, SQL, etc.)
     @ExceptionHandler(DataAccessException.class)
     public ResponseEntity<ErrorResponseDto> handleDataAccess(DataAccessException ex) {
+        ex.printStackTrace(); // <-- ver detalle en consola
+        String detalle = ex.getMostSpecificCause() != null ? ex.getMostSpecificCause().getMessage() : ex.getMessage();
         ErrorResponseDto body = ErrorResponseDto.of(
                 HttpStatus.INTERNAL_SERVER_ERROR.value(),
                 "ERROR_BD",
-                "Error al comunicarse con la base de datos"
+                "Error BD: " + detalle
         );
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(body);
     }

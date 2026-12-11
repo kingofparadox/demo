@@ -10,7 +10,7 @@ public interface UserRepo extends JpaRepository<UserModel, Long> {
     
     UserModel findByCorreo (String correo);
     
-    List<UserModel> finfindAll ();
+    List<UserModel> findAll ();
 
 
     

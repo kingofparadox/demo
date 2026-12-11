@@ -9,7 +9,7 @@ import com.example.demo.model.BoletasModel;
 import com.example.demo.model.UserModel;
 
 public interface BoletasRepo extends JpaRepository<BoletasModel,Long> {
-    BoletasModel findByIdBoleta(Long idBoleta); // o usa findById(id) si no tienes campo idBoleta
+ 
     List<BoletasModel> findByUser(UserModel user);
     List<BoletasModel> findByEstado(String estado);
     List<BoletasModel> findByEstadoAndFechaEmisionBetweenOrderByTotalDesc(

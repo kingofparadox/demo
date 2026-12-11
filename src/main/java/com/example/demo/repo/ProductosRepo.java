@@ -10,5 +10,5 @@ import com.example.demo.model.ProductoModel;
 public interface ProductosRepo extends JpaRepository<ProductoModel,Long> {
     List<ProductoModel> findByCategoria(CategoriaModel ca);
     ProductoModel findByCodigoBarras(String codigoBarras);
-    ProductoModel findByNombre(String nombre);
+    ProductoModel findByNombreProducto(String nombre);
 }
